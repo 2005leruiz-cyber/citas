@@ -1,0 +1,591 @@
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #fde2e4;
+    color: #4a2c2a;
+    margin: 0;
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #e63975;
+    color: white;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    background-image: url("../img/fondo1.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h2 {
+    font-size: 2.3rem;
+    color: white;
+    background-color: rgba(230,57,117,0.75);
+    padding: 20px 35px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+/* =========================
+   MAIN
+========================= */
+.main {
+    padding: 80px 60px;
+}
+
+/* =========================
+   HISTORIA / REFLEXIÓN
+========================= */
+.historia,
+.reflexion {
+    max-width: 900px;
+    margin: 0 auto 110px;  /* ⬅️ menos espacio abajo */
+    background-color: #fffafa;
+    padding: 35px;        /* ⬅️ menos espacio interno */
+    border-radius: 30px;
+    text-align: center;
+}
+
+.historia h2,
+.reflexion h2 {
+    color: #e63975;
+    font-size: 2.3rem;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   BLOQUE NORMAL (imagen + texto)
+========================= */
+.amor-bloque {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 50px;
+    align-items: center;
+
+    background-color: #fffafa;
+    padding: 60px;
+    border-radius: 40px;
+
+    max-width: 1100px;
+    margin: 120px auto;
+}
+
+.bloque-imagen {
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.bloque-imagen img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    display: block;
+    border-radius: 30px;
+}
+
+.bloque-texto h3 {
+    color: #e63975;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.bloque-texto p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* =========================
+   TÍTULO DE BLOQUES INTERACTIVOS
+========================= */
+.titulo-bloques {
+    text-align: center;
+    max-width: 800px;
+    margin: 100px auto 40px;
+}
+
+.titulo-bloques h2 {
+    color: #e63975;
+    font-size: 2.6rem;
+    margin-bottom: 15px;
+}
+
+.titulo-bloques p {
+    font-size: 1.1rem;
+}
+
+/* =========================
+   BLOQUES INTERACTIVOS
+========================= */
+.bloques-interactivos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;                
+    max-width: 1200px;
+    margin: 60px auto 60px;    /* mucho menos espacio abajo */
+}
+
+.bloque-card {
+    background-color: #fffafa;
+    border-radius: 40px;
+    padding: 35px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.bloque-card img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;          /* imagen completa */
+    border-radius: 25px;
+    margin-bottom: 25px;
+    background-color: #fde2e4;
+}
+
+.bloque-card h3 {
+    color: #e63975;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.bloque-card .contenido {
+    display: none;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+
+.bloque-card.activo {
+    grid-column: 1 / -1;
+}
+
+.bloque-card.activo .contenido {
+    display: block;
+}
+
+.bloques-interactivos.expandido {
+    grid-template-columns: 1fr;
+}
+
+/* =========================
+Se finaliza el bloque
+========================= */
+.footer {
+    background-color: #e63975;
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+
+.bloque-centro {
+    display: flex; /* 👈 clave para juntarlos */
+    justify-content: center;
+    margin: 40px auto;   /* Acá se edita para los margenes*/
+}
+
+
+.bloque-card-centro {
+    background-color: #fffafa;
+    border-radius: 40px;
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+    text-align: left;
+}
+
+.bloque-card-centro img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    background-color: #fde2e4;
+}
+
+.bloque-card-centro h3 {
+    color: #e63975;
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.bloque-card-centro p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a2c2a;
+}
+
+
+.bloque-centro {
+    display: flex;
+    justify-content: center;
+    margin: 100px auto;
+}
+
+.bloque-card-solo {
+    max-width: 700px;
+    width: 100%;
+    text-align: left;
+}
+
+.bloque-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bloque-card:hover {
+    transform: scale(0.87); /* Para hacer mas peuqeño */
+}
+
+.boton-citas {
+    display: flex;
+    justify-content: center;
+    margin: 60px auto 80px;
+}
+
+.btn-citas {
+    background-color: #e63975;
+    color: white;
+    text-decoration: none;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+.btn-citas:hover {
+    background-color: #d62868;
+    transform: scale(0.96);
+}
+
+.prosigue {
+    margin-bottom: 30px; 
+}
+
+
+.bloque-centro {
+    display: flex;
+    justify-content: center;
+    margin: 60px auto;
+}
+
+.bloque-card-solo {
+    max-width: 550px;   
+    width: 100%;
+}
+
+
+.boton-ficha {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto 80px;
+}
+
+.btn-ficha {
+    background-color: #e63975;
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-ficha:hover {
+    transform: scale(0.96);
+    background-color: #d62868;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: flex-start;   /* 👈 importante */
+    padding: 40px 0;           /* espacio arriba y abajo */
+    z-index: 1000;
+    overflow-y: auto;          /* Permite L */
+}
+
+.modal-contenido {
+    background-color: #fffafa;
+    padding: 40px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    max-height: 90vh;     /* 👈 límite de altura */
+}
+
+.modal-contenido {
+    overflow-y: auto;
+}
+
+
+/* CERRAR */
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #e63975;
+}
+
+/* FORMULARIO */
+.form-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-ficha label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.form-ficha input,
+.form-ficha textarea,
+.form-ficha select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #f4acb7;
+}
+
+.form-ficha textarea {
+    resize: none;
+    height: 70px;
+}
+
+/* BOTÓN CERRAR */
+.btn-cerrar {
+    margin-top: 20px;
+    background-color: #e63975;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+
+.botones-form {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-principal {
+    flex: 1;
+    background-color: #e63975;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.btn-secundario {
+    flex: 1;
+    background-color: #f4acb7;
+    color: #4a2c2a;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+
+.mensaje {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    text-align: center;
+    display: none;
+}
+
+.mensaje.error {
+    color: #c0392b;
+    display: block;
+}
+
+.mensaje.exito {
+    color: #27ae60;
+    display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logo {
+  height: 80px; 
+  width: auto;
+}
+
+@media (max-width: 992px) {
+
+    .main {
+        padding: 40px 30px;
+    }
+
+    .bloques-interactivos {
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+
+    .bloque-card img {
+        height: 280px;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+        padding: 15px 25px;
+    }
+
+    .historia,
+    .reflexion {
+        padding: 25px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    /* Header en columna */
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        height: 30vh;
+        padding: 10px;
+    }
+
+    .hero h2 {
+        font-size: 1.4rem;
+        padding: 10px 15px;
+    }
+
+    .main {
+        padding: 30px 15px;
+    }
+
+    
+    .bloques-interactivos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .bloque-card {
+        padding: 20px;
+    }
+
+    .bloque-card img {
+        height: 220px;
+    }
+
+    .bloque-centro {
+        margin: 30px auto;
+    }
+
+    .bloque-card-solo {
+        max-width: 100%;
+    }
+
+    .historia,
+    .reflexion {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .modal-contenido {
+        width: 95%;
+        padding: 25px;
+    }
+
+    .btn-citas,
+    .btn-ficha {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Tablet y teléfono */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        position: absolute;
+        top: 80px;
+        right: 0;
+        background-color: #e63975;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        display: none;
+        padding: 20px 0;
+    }
+
+    .nav a {
+        padding: 10px 0;
+        display: block;
+    }
+
+    .nav.activo {
+        display: flex;
+    }
+
+    .header {
+        position: relative;
+    }
+
+}
+

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Citas Inspiradoras</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.classList.toggle("activo");
+}
+</script>
+
+<body>
+
+
+    <script>
+function toggleBloque(elemento) {
+    const contenedor = document.querySelector('.bloques-interactivos');
+    const activos = document.querySelectorAll('.bloque-card.activo');
+
+    if (elemento.classList.contains('activo')) {
+        elemento.classList.remove('activo');
+        contenedor.classList.remove('expandido');
+    } else {
+        
+        activos.forEach(b => b.classList.remove('activo'));
+
+        elemento.classList.add('activo');
+        contenedor.classList.add('expandido');
+    }
+
+}
+</script>
+
+
+<header class="header">
+
+    <div class="logo-titulo">
+        <img src="img/Logo.png" alt="Logo" class="logo">
+        <h1>Citas e Historia</h1>
+    </div>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <nav class="nav" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="citas.html">Citas</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+    <h2>El amor se construye en cada momento compartido</h2>
+</section>
+
+<main class="main">
+
+    <section class="historia">
+        <h2>¿Por qué esta página?</h2>
+        <p>
+           Esta página busca porder ser no solo un lugar para conocer personas, si no también orientada en poder 
+           construir una relación sana y duradera a través de citas e historias que inspiran, claro está, cada relación 
+           es única y especial, pero creemos que compartir momentos y reflexionar sobre ellos puede fortalecer los lazos
+               entre las personas.
+            
+        </p>
+    </section>
+
+    <section class="titulo-bloques">
+    <h2>Momentos que nos son importates</h2>
+    <p>En una relación, son los pequeños momentos los que realmente cuentan. Aquí te presentamos algunos ejemplos de 
+       momentos significativos que pueden fortalecer una relación y crear recuerdos inolvidables. Recuerda que en cada relación
+         estos momentos pueden variar, lo importante es compartir, valorar el tiempo juntos y poder mejorar la comunicación.</p>
+
+</section>
+
+ <section class="bloques-interactivos">
+
+    <!-- Bloque Interactivo sobre Info -->
+    <div class="bloque-card" onclick="toggleBloque(this)">
+        <img src="img/navidadjuntos.jpg" alt="Un momento especial">
+        <h3>Navidad compartida</h3>
+        <p class="contenido">
+            Acá podemos tomar como ejemplo la navidad, un momento especial que se comparte, pero antes de llegar acá, 
+            es importante construir una buena base de comunicación y confianza, como prioridad el respeto en todo los sentidos.
+            No te tienes que asustar sobre como llevar a cabo esto, ya que cada relación es diferente, pero lo importante es que 
+            ambos estén de acuerdo y puedan tomar decisiones juntos sobre como mejorar.
+        </p>
+    </div>
+
+    
+    <div class="bloque-card" onclick="toggleBloque(this)">
+        <img src="img/besito.jpg" alt="Un gesto que lo dice todo">
+        <h3>Inicio de la relación</h3>
+        <p class="contenido">
+            Al inicio en toda relación, los gestos son fundamentales para expresar interés y cariño. Un beso en la mejilla,
+            una sonrisa sincera o un abrazo cálido, pero que esto no se quede solamente en el inicio de cada relación, tienes 
+            que considerar que en las relaciones no solo por ya tenerla establecida se deben dejar de lado estos gestos,
+            ya que son los que mantienen vivo el amor y la conexión entre ambos.
+        </p>
+    </div>
+<section class="bloque-centro">
+
+    <div class="bloque-card bloque-card-solo" onclick="toggleBloque(this)">
+        <img src="img/tiempojuntos.jpg" alt="Tiempo compartido">
+        <h3>Tiempo compartido</h3>
+        <p class="contenido">
+            Dedicar tiempo de calidad juntos es esencial para fortalecer cualquier relación. La relación de Evelin y Diego se basa
+            en pasar tiempo en sus estudios juntos, en jugar en sus tiempos libre, comer juntos, entre mas cositas...
+            Una relación requiere tiempo y dedicación para crecer y prosperar. Priorizar momentos juntos, ya sea a través de citas
+             regulares.
+        </p>
+    </div>
+
+</section>
+
+</section>
+
+    <section class="reflexion">
+        <h2>Punto Medio</h2>
+        <p>
+            El interes de esta página de mencionarte estos puntos, para que tomes conciencia que en toda relación,
+            no solo es el estar juntos, si no también el como se está juntos, ya que cada relación es diferente, pero
+            lo importante es que ambos estén de acuerdo y puedan tomar decisiones juntos sobre como mejorar. Y no te tomes 
+            como juego el timepo de la otra persona, solo es para concientizar.
+        </p>
+    </section>
+
+<section class="boton-citas">
+    <a href="citas.html" class="btn-citas">
+       Continuar...
+    </a>
+</section>
+
+</main>
+
+<footer class="footer">
+    <p>Citas e Historia 2026</p>
+</footer>
+
+</body>
+</html>

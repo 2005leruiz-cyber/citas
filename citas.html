@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Citas</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+
+<div class="modal" id="modalFicha">
+
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarFicha()">×</span>
+
+        <h2>Ficha de Datos</h2>
+
+       <form class="form-ficha" id="formFicha">
+
+    <label>Nombre completo</label>
+    <input type="text" id="nombre">
+
+    <label>Correo electrónico</label>
+    <input type="email" id="correo">
+
+    <label>Fecha de nacimiento</label>
+    <input type="date" id="fecha">
+
+    <label>Edad</label>
+    <input type="number" id="edad">
+
+    <label>País de residencia</label>
+    <input type="text" id="pais">
+
+    <label>Departamento</label>
+    <input type="text" id="departamento">
+
+    <label>Municipio</label>
+    <input type="text" id="municipio">
+
+    <label>Hobbies</label>
+    <textarea id="hobbies"></textarea>
+
+    <label>Sexo</label>
+    <select id="sexo">
+        <option value="">Seleccionar</option>
+        <option>Femenino</option>
+        <option>Masculino</option>
+        <option>Otro</option>
+    </select>
+
+    <!-- Mensaje de completar formulario -->
+    <p class="mensaje" id="mensaje"></p>
+
+    <!-- BOTONES -->
+    <div class="botones-form">
+        <button type="button" class="btn-secundario" onclick="cerrarFicha()">
+            Cerrar
+        </button>
+
+        <button type="button" class="btn-principal" onclick="enviarFormulario()">
+            Enviar
+        </button>
+    </div>
+
+</form>
+
+    </div>
+
+</div>
+
+<script>
+function abrirFicha() {
+    document.getElementById("modalFicha").style.display = "flex";
+}
+
+function cerrarFicha() {
+    document.getElementById("modalFicha").style.display = "none";
+}
+</script>
+
+<script>
+function enviarFormulario() {
+    const campos = [
+        "nombre", "correo", "fecha", "edad",
+        "pais", "departamento", "municipio",
+        "hobbies", "sexo"
+    ];
+
+    let completo = true;
+
+    campos.forEach(id => {
+        const campo = document.getElementById(id);
+        if (!campo.value) {
+            completo = false;
+        }
+    });
+
+    const mensaje = document.getElementById("mensaje");
+
+    if (!completo) {
+        mensaje.textContent = "Complete el formulario";
+        mensaje.className = "mensaje error";
+        return;
+    }
+
+    mensaje.textContent = "Se envió tu información, nos estaremos contactando con usted";
+    mensaje.className = "mensaje exito";
+
+    // Opcional: limpiar formulario
+    document.getElementById("formFicha").reset();
+}
+</script>
+
+
+<body>
+
+<header class="header">
+    <h1>Programa tu Cita</h1>
+    <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="citas.html">Citas</a>
+    </nav>
+</header>
+
+<section class="hero citas-hero">
+    <h2>Ficha de Datos</h2>
+</section>
+
+<main class="main">
+
+    <!-- ¿QUÉ PROSIGUE? -->
+    <section class="historia prosigue">
+        <h2>¿Qué prosigue?</h2>
+        <p>
+            La idea de compartir la información es que tomes una decisión consciente sobre lo que quieres en una relación, y que puedas compartirlo con
+             la otra persona, para que ambos puedan conocerse mejor y tomar decisiones juntos sobre como mejorar la relación.
+        </p>
+    </section>
+
+    <!-- BLOQUES INTERACTIVOS A LA PAR -->
+    <section class="bloques-interactivos">
+
+       
+        <div class="bloque-card" onclick="toggleBloque(this)">
+            <img src="img/logros.jpg" alt="Logros compartidos">
+            <h3>Logros compartidos</h3>
+            <p class="contenido">
+                Como en toda relación, es importante celebrar los logros juntos, ya sean personales o compartidos, recuerda no solo estar en los momentos buenos, 
+                también tienes que estar cuando tu pareja mas lo necesites, al final la relación se construye en la suma de momentos, no solo en los buenos,
+                 si no también en los difíciles, ya que es ahí donde se fortalece la relación.
+            </p>
+        </div>
+
+        
+        <div class="bloque-card" onclick="toggleBloque(this)">
+            <img src="img/estarjuntos.jpg" alt="Estar juntos">
+            <h3>Estar juntos</h3>
+            <p class="contenido">
+                Lo mas bonito de la relación con tu pareja es poder disfrutar de mucho momentos juntos, como comer juntos, jugar, salir a caminar, y poder hablar, 
+                el tiempo con tu pareja es lo mas valioso, no lo desperdicies, disfruta cada momento juntos, y recuerda que la comunicación es clave para
+                 poder disfrutar de esos momentos juntos.
+            </p>
+        </div>
+
+    </section>
+
+<section class="bloque-centro">
+
+    <div class="bloque-card bloque-card-solo" onclick="toggleBloque(this)">
+        <img src="img/piratas.jpg" alt="Piratas">
+        <h3>Disfruta</h3>
+        <p class="contenido">
+            Ahora que ya tienes una idea de lo que es importante en una relación, disfruta de cada momento con tu pareja, no te preocupes por el futuro,
+             disfruta del presente, y recuerda que la relación se construye día a día, no te tomes como juego el tiempo de la otra persona, solo es
+              para concientizar. Disfruta y se feliz, recuerda que el amor no es perfecto, pero es real, se construye día a día con detalles, comunicación
+               y la decisión de elegir compartir el camino con alguien más.
+        </p>
+    </div>
+
+</section>
+
+<section class="boton-ficha">
+    <button class="btn-ficha" onclick="abrirFicha()">
+        Desplegar ficha de datos
+    </button>
+</section>
+
+
+</main>
+
+<footer class="footer">
+    <p>Citas e Historia 2026</p>
+</footer>
+
+
+<script>
+function toggleBloque(elemento) {
+    const activos = document.querySelectorAll('.bloque-card.activo');
+
+    if (elemento.classList.contains('activo')) {
+        elemento.classList.remove('activo');
+    } else {
+        activos.forEach(b => b.classList.remove('activo'));
+        elemento.classList.add('activo');
+    }
+}
+</script>
+
+</body>
+</html>
